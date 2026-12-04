@@ -1,0 +1,49 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+gh = "github:{path}"
+
+[inputs.agenix]
+url = "gh:ryantm/agenix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.apple-fonts]
+url = "gh:Lyndeno/apple-fonts.nix"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.devshell]
+url = "gh:numtide/devshell"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.import-tree]
+url = "gh:vic/import-tree"
+
+[inputs.nixpkgs]
+url = "gh:nixos/nixpkgs/nixos-unstable"
+
+[inputs.noctalia]
+url = "gh:noctalia-dev/noctalia-shell"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.systems]
+url = "gh:nix-systems/default"
+
+[inputs.wrapper-modules]
+url = "gh:BirdeeHub/nix-wrapper-modules"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.zen-browser]
+url = "gh:youwen5/zen-browser-flake"
+follows = { nixpkgs = "nixpkgs" }
