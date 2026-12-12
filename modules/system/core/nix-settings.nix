@@ -63,7 +63,7 @@
           ];
         };
       };
-
+      programs.tack.enable = true;
     };
 
 

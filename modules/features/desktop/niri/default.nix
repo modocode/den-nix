@@ -1,4 +1,4 @@
-{inputs,self, moduleWithSystem, ...}:
+{inputs, moduleWithSystem, ...}:
 
 {
 
@@ -18,11 +18,6 @@
         package = self'.packages.myNiri;
 
       };
-      home-manager.sharedModules = [
-        self.homeModules.walker
-      ];
-
-
     });
 
   perSystem = {pkgs,inputs', lib, self', ...}:{
@@ -32,6 +27,7 @@
       settings = {
         spawn-at-startup = [
           (lib.getExe self'.packages.myNoctalia)
+          # vicinae caused rebuilding to be slow 
           # ["${lib.getExe self'.packages.myVicinae}" "server"]
         ];
 
@@ -73,7 +69,11 @@
           keyboard = {
             repeat-rate = 50;
             repeat-delay = 250;
-            xkb.layout = "us";
+            xkb = {
+              layout = "us";
+              options = "ctrl:nocaps";
+            };
+          
           };
 
           touchpad = {
@@ -116,9 +116,6 @@
 
           # "Mod+Shift+D".spawn-sh =
             # "${lib.getExe self'.packages.myVicinae} toggle";
-          # "Mod+D".spawn-sh =
-          #   # "${lib.getExe self'.packages.myVicinae} open";
-          #   "walker";
 
           # "Mod+S".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle"; # 
 

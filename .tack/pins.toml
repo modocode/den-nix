@@ -8,42 +8,56 @@
 [shorturls]
 gh = "github:{path}"
 
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+# nixpkgs = "nixpkgs"
+nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
 [inputs.agenix]
 url = "gh:ryantm/agenix"
-follows = { nixpkgs = "nixpkgs" }
 
 [inputs.apple-fonts]
 url = "gh:Lyndeno/apple-fonts.nix"
-follows = { nixpkgs = "nixpkgs" }
 
 [inputs.devshell]
 url = "gh:numtide/devshell"
-follows = { nixpkgs = "nixpkgs" }
 
 [inputs.flake-parts]
 url = "gh:hercules-ci/flake-parts"
+group = "den"
 
 [inputs.home-manager]
 url = "gh:nix-community/home-manager"
-follows = { nixpkgs = "nixpkgs" }
 
 [inputs.import-tree]
 url = "gh:vic/import-tree"
+group = "den"
+
 
 [inputs.nixpkgs]
-url = "gh:nixos/nixpkgs/nixos-unstable"
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
 
 [inputs.noctalia]
 url = "gh:noctalia-dev/noctalia-shell"
-follows = { nixpkgs = "nixpkgs" }
+group = "desktop"
 
 [inputs.systems]
 url = "gh:nix-systems/default"
 
 [inputs.wrapper-modules]
 url = "gh:BirdeeHub/nix-wrapper-modules"
-follows = { nixpkgs = "nixpkgs" }
+group = "den"
 
 [inputs.zen-browser]
 url = "gh:youwen5/zen-browser-flake"
-follows = { nixpkgs = "nixpkgs" }
+group = "browser" 

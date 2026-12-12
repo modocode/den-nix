@@ -14,16 +14,30 @@
         repo = "macos-zsh-theme";
         rev = "783b8f596920df05144cf1df6918720179615cae";
         hash = "sha256-AoIBqhufvZk4lEAORcjWy6e0FiXC7iqneWtyhAZCM2k=";
-
+        
       };
 
-       macosTheme = pkgs.runCommand "macos-zsh-theme" {} ''
+      macosTheme = pkgs.runCommand "macos-zsh-theme" {} ''
         mkdir -p $out/share/zsh/themes/macos-zsh-theme
 
         cp ${macosThemeSrc}/macos-theme.zsh-theme \
           $out/share/zsh/themes/macos-zsh-theme/
       '';
+      
+      minimal2ThemeSrc = pkgs.fetchFromGitHub {
+        owner = "girishrau";
+        repo = "oh-my-zsh-customizations";
+        rev = "5a4142782e3a1d939ad6bd4f3591ab1f502f68ba";
+        hash = "sha256-vaOMOzZcrUnrlLhT8ukFuvAQZk1rvzFLGJC9TSlDYDI=";
+      };
 
+      minimal2Theme = pkgs.runCommand "minimal2-zsh-theme" {} ''
+        mkdir -p $out/share/zsh/themes/minimal2-zsh-theme
+
+        cp ${minimal2ThemeSrc}/themes/minimal2.zsh-theme \
+          $out/share/zsh/themes/minimal2-zsh-theme/
+      '';
+       
       in 
     {
 
@@ -63,8 +77,9 @@
 
       ohMyZsh = {
         enable = true;
-        theme = "macos-zsh-theme/macos-theme";
-        customPkgs = [macosTheme];
+        # theme = "macos-zsh-theme/macos-theme";
+        theme = "minimal2-zsh-theme/minimal2";
+        customPkgs = [macosTheme minimal2Theme];
         plugins = [
           "zsh-interactive-cd"
           "aliases"
@@ -94,7 +109,7 @@
               
               nf = "nix flake show";
               nfc = "nix flake check";
-              nfu = "nix flake update";
+              nfu = "tack update";
 
               
               nsearch = "nix search nixpkgs";

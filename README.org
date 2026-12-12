@@ -5,11 +5,23 @@
 my [[https://github.com/mightyiam/dendritic][dendritic]] inspired [[https://nixos.org/][Nixos]] config
 
 
+* Dependencies
+
+Tack reads =.tack/pins.toml= and records resolved sources in =.tack/pins.lock.json=.
+Run =tack update= to refresh all pins or =tack update nixpkgs= to refresh one.
+Commit the manifest and lock together. The flake passes the resolved pins to
+flake-parts, so feature modules still use =inputs= and =inputs'=.
+Use =nix develop= for the dev shell and =nixos-rebuild build --flake .#nexus=
+to build the host configuration.
+
 * Structure
 
   #+begin_src text
   .
-├── flake.lock
+├── .tack
+│   ├── default.nix
+│   ├── pins.lock.json
+│   └── pins.toml
 ├── flake.nix
 ├── .gitignore
 ├── modules

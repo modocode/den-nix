@@ -9,10 +9,11 @@
         self.nixosModules.emacs
         self.nixosModules.git
         self.nixosModules.nh
+        self.nixosModules.raddbg
         self.nixosModules.zsh
-        self.nixosModules.scientific
-        self.nixosModules.eda
-        self.nixosModules.fpga
+        # self.nixosModules.scientific
+        # self.nixosModules.eda
+        # self.nixosModules.fpga
         self.nixosModules.sdr
 
         /*

@@ -10,7 +10,7 @@
       ];
       
       environment.systemPackages = [
-        pkgs.karere
+        # pkgs.karere
         pkgs._64gram
     
 

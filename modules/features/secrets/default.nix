@@ -17,6 +17,21 @@
         github-token.file =
           inputs.self + "/secrets/github-token.age";
 
+        fastmail-imap = {
+          file = inputs.self + "/secrets/fastmail-imap.age";
+          owner = "monad";
+          mode = "0400";
+        };
+        fastmail-smtp = {
+          file = inputs.self + "/secrets/fastmail-smtp.age";
+          owner = "monad";
+          mode = "0400";
+        };
+        openai-api-key = {
+          file = inputs.self + "/secrets/openai-api-key.age";
+          owner = "monad";
+          mode = "0400";
+        };
         # example-password.file =
         #   inputs.self + "/secrets/example-password.age";
 
