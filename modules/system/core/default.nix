@@ -33,6 +33,21 @@
 
       ];
 
+      environment.wordlist = {
+        enable = true;
+        lists = {
+          WORDLIST = [ "${pkgs.scowl}/share/dict/words.txt" ];
+          AUGMENTED_WORDLIST = [
+            "${pkgs.scowl}/share/dict/words.txt"
+            "${pkgs.scowl}/share/dict/words.variants.txt"
+            (builtins.toFile "extra-words" ''
+      desynchonization
+      oobleck'')
+          ];
+        };
+        
+      };
+
       system.stateVersion = "23.05";
       
     };  
